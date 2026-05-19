@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Attendance Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h1 {
+            margin-bottom: 10px;
+        }
+        .filter-form {
+            margin-bottom: 20px;
+        }
+        .filter-form input {
+            margin-right: 10px;
+            padding: 5px;
+        }
+        .filter-form button {
+            padding: 5px 10px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+        table, th, td {
+            border: 1px solid #888;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+            font-size: 14px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .no-data {
+            margin-top: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>Attendance Dashboard</h1>
+
+    <form class="filter-form" method="get" action="/attendance">
+        <label>
+            Date (YYYY-MM-DD):
+            <input type="text" name="date" value="{{ filter_date }}">
+        </label>
+        <label>
+            Subject:
+            <input type="text" name="subject" value="{{ filter_subject }}">
+        </label>
+        <label>
+            Roll No:
+            <input type="text" name="roll_no" value="{{ filter_roll }}">
+        </label>
+        <button type="submit">Filter</button>
+        <button type="button" onclick="window.location.href='/attendance'">Clear</button>
+    </form>
+
+    {% if records and records|length > 0 %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Subject</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in records %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+                <td>{{ row[3] }}</td>
+                <td>{{ row[4] }}</td>
+                <td>{{ row[5] }}</td>
+                <td>{{ row[6] }}</td>
+                <td>{{ row[7] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="no-data">No attendance records found for the selected filters.</p>
+    {% endif %}
+</body>
+</html>

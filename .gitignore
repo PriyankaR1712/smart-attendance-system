@@ -1,0 +1,8 @@
+buildenv/
+venv/
+__pycache__/
+*.pyc
+dataset/
+models/
+dist/
+src/__pycache__/
